@@ -1,0 +1,48 @@
+# kullanıcı_kaydi.py
+
+kullanicilar = {}
+
+def kayit_ol():
+    kullanici_adi = input("Kullanıcı adı girin: ")
+    
+    if kullanici_adi in kullanicilar:
+        print("Bu kullanıcı adı zaten var.")
+        return
+
+    sifre = input("Şifre girin: ")
+    sifre_tekrar = input("Şifreyi tekrar girin: ")
+
+    if sifre != sifre_tekrar:
+        print("Şifreler eşleşmiyor!")
+        return
+
+    kullanicilar[kullanici_adi] = sifre
+    print("Kayıt başarılı!")
+
+def giris_yap():
+    kullanici_adi = input("Kullanıcı adınızı girin: ")
+    sifre = input("Şifrenizi girin: ")
+
+    if kullanici_adi in kullanicilar and kullanicilar[kullanici_adi] == sifre:
+        print(f"Hoş geldin, {kullanici_adi}!")
+    else:
+        print("Hatalı kullanıcı adı veya şifre!")
+
+def menu():
+    while True:
+        print("\n1 - Kayıt Ol")
+        print("2 - Giriş Yap")
+        print("3 - Çıkış")
+        secim = input("Seçiminiz: ")
+
+        if secim == "1":
+            kayit_ol()
+        elif secim == "2":
+            giris_yap()
+        elif secim == "3":
+            print("Çıkış yapıldı.")
+            break
+        else:
+            print("Geçersiz seçim.")
+
+menu()
